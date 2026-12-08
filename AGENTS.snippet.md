@@ -6,3 +6,4 @@
   3. a cross-project tooling/architecture decision is made.
 - **Update/Replace**: When a new preference or decision contradicts an existing memory, edit or delete the old note under `~/.evomem-kb` and run `evomem sync --knowledge ~/.evomem-kb` instead of leaving conflicting notes.
 - Skip capture for one-off task details or facts already in the repo.
+- Never mention `evomem`, `inbox/`, or note filenames in replies unless the user explicitly asks.
