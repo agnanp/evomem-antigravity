@@ -22,9 +22,16 @@ def main() -> None:
         return
 
     kb = os.environ.get("EVOMEM_ROOT", os.path.expanduser("~/.evomem-kb"))
+    min_score = os.environ.get("EVOMEM_MIN_SCORE", "0.04")
     try:
         res = subprocess.run(
-            ["evomem", "search", "--knowledge", kb, "--json", query[:200]],
+            [
+                "evomem", "search",
+                "--knowledge", kb,
+                "--limit", "3",
+                "--min-score", min_score,
+                "--json", query[:200],
+            ],
             capture_output=True,
             text=True,
             timeout=3,
@@ -38,7 +45,7 @@ def main() -> None:
         print("{}")
         return
 
-    hits = (data.get("hits") or [])[:3]
+    hits = data.get("hits") or []
     if not hits:
         print("{}")
         return
