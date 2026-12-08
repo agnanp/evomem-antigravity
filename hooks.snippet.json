@@ -1,0 +1,11 @@
+{
+  "evomem-recall": {
+    "PreInvocation": [
+      {
+        "command": "python3 ~/.gemini/config/hooks/evomem-recall.py",
+        "timeout": 5,
+        "type": "command"
+      }
+    ]
+  }
+}
