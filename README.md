@@ -1,6 +1,6 @@
 # evomem-antigravity
 
-Hybrid persistent memory setup for Antigravity CLI using [evomem](https://github.com/anvie/evonic):
+Hybrid persistent memory setup for Antigravity CLI using [evomem](https://github.com/anvie/evomem):
 
 - **Auto-Recall (`PreInvocation` hook)**: Runs `evomem search` at `invocationNum == 0` (~50ms) and injects top 3 matching memories as background context.
 - **Auto-Capture (Global rule)**: Instructs the agent to run `evomem capture` on user corrections, durable preferences, reusable bug root causes, and cross-project decisions.
@@ -12,17 +12,36 @@ Hybrid persistent memory setup for Antigravity CLI using [evomem](https://github
 - `AGENTS.snippet.md` — Global rule block for `~/.gemini/AGENTS.md`.
 - `skills/evomem/` — `SKILL.md` and `REFERENCE.md` for `~/.gemini/config/skills/evomem/`.
 
+## Install evomem CLI
+
+Using Cargo:
+```bash
+cargo install evomem
+```
+
+Or build from source:
+```bash
+git clone https://github.com/anvie/evomem.git
+cd evomem
+make build
+```
+
+Initialize your knowledge base (default: `~/.evomem-kb`, override with `EVOMEM_ROOT`):
+```bash
+mkdir -p ~/.evomem-kb && cd ~/.evomem-kb
+evomem init
+```
+
 ## Setup
 
-1. Install `evomem` and initialize your knowledge base (default: `~/.evomem-kb`, override with `EVOMEM_ROOT`).
-2. Copy the hook and skill:
+1. Copy the hook and skill:
    ```bash
    mkdir -p ~/.gemini/config/hooks ~/.gemini/config/skills/evomem
    cp hooks/evomem-recall.py ~/.gemini/config/hooks/evomem-recall.py
    cp -r skills/evomem/* ~/.gemini/config/skills/evomem/
    ```
-3. Merge `hooks.snippet.json` into `~/.gemini/config/hooks.json`.
-4. Append `AGENTS.snippet.md` to `~/.gemini/AGENTS.md`.
+2. Merge `hooks.snippet.json` into `~/.gemini/config/hooks.json`.
+3. Append `AGENTS.snippet.md` to `~/.gemini/AGENTS.md`.
 
 ## Verify
 
